@@ -95,6 +95,33 @@ export type FunnelEvent =
 export function track(event: FunnelEvent, payload: Record<string, unknown> = {}) {
   if (typeof window === "undefined") return;
 
+  /**
+   * Google Tag Manager, via the data layer.
+   *
+   * WITHOUT THIS, INSTALLING GTM BUYS NOTHING. The container would load on
+   * every page and have no idea when anybody registered — so the one thing
+   * the client wants it for, an Ads conversion on a completed registration,
+   * could not be built. A page view is not a conversion.
+   *
+   * Each funnel event is pushed under its own name, so `lead_submit` is a
+   * custom event trigger in GTM and the conversion tag hangs off it. `score`
+   * and `id` ride along: score is the lead's own quality score, which makes a
+   * sensible conversion value, and `id` is the same identifier sent to Meta's
+   * CAPI, so the two can be reconciled.
+   *
+   * The array is created rather than checked for. Google's data layer is a
+   * queue — "when a container is loaded, Tag Manager will begin to process
+   * all queued data layer push messages" — so an event raised before the
+   * container finishes loading is held and replayed, not lost. That is what
+   * makes `afterInteractive` safe for the snippet itself; a visitor who
+   * submits the form unusually fast still converts.
+   *
+   * No personal data goes in. Name, email and phone stay on the server.
+   */
+  const w = window as unknown as { dataLayer?: unknown[] };
+  w.dataLayer = w.dataLayer || [];
+  w.dataLayer.push({ event, ...payload });
+
   // Meta pixel, when present. event_id must match what the server sends to
   // CAPI or Meta counts the lead twice (§7.3).
   const fbq = (window as unknown as { fbq?: (...a: unknown[]) => void }).fbq;

@@ -24,10 +24,10 @@ export default function PrivacyPage() {
 
       <h2>What we collect</h2>
       <p>
-        When you register your interest we collect your email address, your
+        When you register your interest we collect your name, email address,
         phone number and the move-in term you select. If you choose to answer
-        the follow-up questions we also collect your name, bedroom preference
-        and budget range. We record how you arrived at this site, including
+        the follow-up questions we also collect your bedroom preference and
+        budget range. We record how you arrived at this site, including
         advertising parameters, so we understand which campaigns work.
       </p>
 
@@ -39,6 +39,13 @@ export default function PrivacyPage() {
           To measure advertising performance, including sharing a hashed
           version of your email address with Meta so conversions can be
           attributed. Hashing means the address is not readable by them.
+        </li>
+        <li>
+          To measure advertising performance with Google. This site uses
+          Google Tag Manager, which may set cookies and load Google
+          advertising and analytics tags. It is told when a registration is
+          completed, but not who completed it — your name, email address and
+          phone number are not sent to it.
         </li>
       </ul>
 
