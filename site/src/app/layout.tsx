@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Caveat, Instrument_Serif, Jost } from "next/font/google";
 import { SITE } from "@/lib/site";
 import { asset } from "@/lib/asset";
+import { Gtm } from "@/components/analytics/Gtm";
 import { isGated } from "@/lib/gate";
 import "./globals.css";
 
@@ -148,6 +149,10 @@ export default function RootLayout({
           Skip to content
         </a>
         {children}
+
+        {/* Tag Manager, last in the body and client-gated so it never loads
+            on /admin. See components/analytics/Gtm.tsx. */}
+        <Gtm />
       </body>
     </html>
   );
